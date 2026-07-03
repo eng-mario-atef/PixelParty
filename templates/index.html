@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Generator</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="Genrate image and music from text using AI for free">
+    <meta name="keywords" content="genrarte AI image music">
+    <meta name="author" content="Team">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon.jpg') }}">
+
+    <link rel="stylesheet" href="../static/style/bootstrap.css">
+    <link rel="stylesheet" href="../static/style/index.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/bootstrap.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/index.css') }}">
+    <script src="{{ url_for('static', filename='/index.js') }}" defer></script>
+</head>
+
+<body style="background-color: rgb(212, 212, 212);">
+    <!--Column for choices-->
+    <div id="menu_column">
+        <div id="logo">
+            <img src="../static/images/favicon.jpg" style="width: 64px; height: 64px;">
+        </div>
+        <div id="home" class="btn" class="hh">
+            <img src="../static/images/home lm.png" style="width: 20px; height: 20px;" id="home_img">
+            <div id="home_word">Home</div>
+            <circle id="circle"></circle>
+        </div>
+
+        <div id="profile" class="btn" class="hh">
+            <img src="../static/images/user lm.png" style="width: 20px; height: 20px;" id="profile_img">
+            <div id="profile_word">Profile</div>
+        </div>
+
+        <div id="history" class="btn" class="hh">
+            <img src="../static/images/history lm.png" style="width: 25px; height: 25px;" id="history_img">
+            <div id="history_word">History</div>
+        </div>
+
+        <div id="setting" class="btn" class="hh">
+            <img src="../static/images/setting lm.png" style="width: 20px; height: 20px;" id="setting_img">
+            <div id="setting_word">Setting</div>
+        </div>
+
+        <div id="about_us" class="btn" class="hh">
+            <img src="../static/images/about lm.png" style="width: 20px; height: 20px;" id="about_us_img">
+            <div id="about_us_word">About us</div>
+        </div>
+
+        <div id="contact_us" class="btn" class="hh">
+            <img src="../static/images/contact lm.png" style="width: 20px; height: 20px;" id="contact_us_img">
+            <div id="contact_us_word">Contact us</div>
+        </div>
+
+        <input type="checkbox" id="toggle" class="toggle">
+        <label for="toggle" id="label_toggle" class="label_toggle">
+            <span class="move"></span>
+        </label>
+
+    </div>
+    <!--Main Page-->
+    <div id="home_page">
+        <div>
+            <p class="title">Name of Project</p>
+
+        </div>
+        <div id="image_generator" class="choice_distenation">
+            <img src="../static/images/imaging.png" id="imaging">
+            <div class="title_in_card">Image Generator</div>
+        </div>
+        <div id="music_generator" class="choice_distenation">
+            <img src="../static/images/musicing.png" id="musicing">
+            <div class="title_in_card">Music Generator</div>
+        </div>
+    </div>
+    <div id="profile_page">
+        <div class="nav_bar row header">
+            <p class="btn col-1 align-self-right back_to_home" id="back_to_home"></p>
+            <p class="title col-11 align-self-center">Name of Project</p>
+        </div>
+
+
+    </div>
+    <div id="history_page">
+        <div class="nav_bar row header">
+            <p class="btn col-1 back_to_home" id="back_to_home"></p>
+            <p class="title col-11 align-self-center">Name of Project</p>
+        </div>
+        <!-- <input type="checkbox" id="toggle" class="toggle">
+            <label for="toggle" id = "label_toggle" class="label_toggle">
+                <span class="move" style="left:0;"></span>
+            </label> -->
+    </div>
+    <div id="setting_page">
+        <div class="nav_bar row header">
+            <p class="btn col-1 back_to_home" id="back_to_home"></p>
+            <p class="title col-11 align-self-center">Name of Project</p>
+        </div>
+        <!-- <input type="checkbox" id="toggle" class="toggle">
+            <label for="toggle" id = "label_toggle" class="label_toggle">
+                <span class="move" style="left:0;"></span>
+            </label> -->
+    </div>
+    <div id="about_us_page">
+        <div class="nav_bar row header">
+            <p class="btn col-1 back_to_home" id="back_to_home"></p>
+            <p class="title col-11 align-self-center">Name of Project</p>
+        </div>
+        <!-- <input type="checkbox" id="toggle" class="toggle">
+            <label for="toggle" id = "label_toggle" class="label_toggle">
+                <span class="move" style="left:0;"></span>
+            </label> -->
+    </div>
+    <div id="contact_us_page">
+        <div class="nav_bar row header">
+            <p class="btn col-1 back_to_home" id="back_to_home"></p>
+            <p class="title col-11 align-self-center">Name of Project</p>
+        </div>
+        <!-- <input type="checkbox" id="toggle" class="toggle">
+            <label for="toggle" id = "label_toggle" class="label_toggle">
+                <span class="move" style="left:0;"></span>
+            </label> -->
+    </div>
+
+    <div id="image_generator_page">
+        <div class="nav_bar row header">
+            <p class="btn col-1 back_to_home" id="back_to_home"></p>
+            <p class="title col-8" style="margin-left: 15%;">Name of Project</p>
+            <p class="col-3 name_IM" id="name_I">Image Generator</p>
+        </div>
+        <!-- <input type="checkbox" id="toggle" class="toggle">
+            <label for="toggle" id = "label_toggle" class="label_toggle">
+                <span class="move" style="left:0;"></span>
+            </label> -->
+
+        <div id="result_image"></div>
+
+        <form id="searchI" action="/generate_image" method="post" class="justify-content-center">
+            <button type="submit" class="generate_button" value="image_category1" name="Ibtn"
+                id="image_category1">Category1</button>
+            <button type="submit" class="generate_button" value="image_category2" name="Ibtn">Category2</button>
+            <button type="submit" class="generate_button" value="image_category3" name="Ibtn">Category3</button>
+            <button type="submit" class="generate_button" value="image_category4" name="Ibtn">Category4</button>
+            <button type="submit" class="generate_button" value="image_category5" name="Ibtn">Category5</button>
+        </form>
+    </div>
+
+    <div id="music_generator_page">
+        <div class="nav_bar row header">
+            <p class="btn col-1 back_to_home" id="back_to_home"></p>
+            <p class="title col-8" style="margin-left: 15%;">Name of Project</p>
+            <p class="col-3 name_IM" id="name_M">Music Generator</p>
+        </div>
+        <!-- <input type="checkbox" id="toggle" class="toggle">
+            <label for="toggle" id = "label_toggle" class="label_toggle">
+                <span class="move" style="left:0;"></span>
+            </label> -->
+
+        <div id="result_music">
+        </div>
+
+        <form id="searchM" action="/generate_music" method="post" class="justify-content-center">
+            <button type="submit" class="generate_button" value="Digits" name="Mbtn">Digits</button>
+            <button type="submit" class="generate_button" value="music_category2" name="Mbtn">Category2</button>
+            <button type="submit" class="generate_button" value="music_category3" name="Mbtn">Category3</button>
+            <button type="submit" class="generate_button" value="music_category4" name="Mbtn">Category4</button>
+            <button type="submit" class="generate_button" value="music_category5" name="Mbtn">Category5</button>
+        </form>
+    </div>
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="../static/index.js"></script>
+
+</html>

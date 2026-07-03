@@ -1,0 +1,7 @@
+Flask
+tensorflow
+pickle
+matpltlib
+numpy
+os
+librosa
